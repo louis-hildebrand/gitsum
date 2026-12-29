@@ -5,6 +5,19 @@ import pygit2  # type: ignore
 from test.base_test_case import TestCase
 
 
+class RepoOrderTests(TestCase):
+    def _set_up_repos(self) -> None:
+        for name in ("Beta", "alpha", "Zulu", "gamma"):
+            path = os.path.join("test_repo_order", name)
+            if not os.path.isdir(path):
+                self._git_init(path)
+
+    def test_repo_names_ignore_case_but_keep_their_spelling(self):
+        output = self.run_gitsum([], working_dir="test_repo_order")
+        names = [line.split()[0] for line in output.splitlines()[1:]]
+        self.assertEqual(names, ["alpha", "Beta", "gamma", "Zulu"])
+
+
 class NoArgsTests(TestCase):
     def __init__(self, methodName: str):
         super().__init__(methodName)

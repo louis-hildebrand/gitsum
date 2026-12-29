@@ -4,6 +4,10 @@ The format of this changelog is based on [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+
+- Sort repository paths case-insensitively on all platforms, using the original spelling to break ties.
+
 ## [1.1.0] - 2023-02-05
 
 ### Added

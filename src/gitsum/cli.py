@@ -39,7 +39,7 @@ def _show_git_summary(args: argparse.Namespace) -> None:
     if statuses:
         name_width = max([len(s.name) for s in statuses])
         head_width = max([len(s.head) for s in statuses])
-        statuses.sort(key=lambda s: s.name)
+        statuses.sort(key=lambda s: (s.name.casefold(), s.name))
         [print(s.to_string(name_width, head_width)) for s in statuses]
 
 
